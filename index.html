@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملك 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #b30059;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.5rem;
+      color: #333;
+      max-width: 600px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff4d88;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #e6005c;
+    }
+    .message {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #800040;
+      max-width: 600px;
+    }
+    .heart {
+      position: absolute;
+      color: #ff1a75;
+      font-size: 2rem;
+      animation: float 4s infinite;
+    }
+    @keyframes float {
+      0% {transform: translateY(0) scale(1);}
+      50% {transform: translateY(-100px) scale(1.2);}
+      100% {transform: translateY(0) scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ملك 💖</h1>
+  <p>
+    بمناسبة يوم الحب…
+  </p>
+
+  <button onclick="showMessage()">اضغط هنا 💞</button>
+
+  <div class="message" id="secondMsg">
+    بس حبيت أقولك إن وجودك بحياتي شيء كثير جميل وابتسامتك بتعمل فرق كبير  
+    وانتي افضل صديقه قابلتها بحياتي كلها T Love you ss🤍
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("secondMsg").style.display = "block";
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        let heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (2 + Math.random()*3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
